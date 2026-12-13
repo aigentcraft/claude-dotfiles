@@ -30,6 +30,10 @@ AIへの指示: 新しいセッション開始時・ファイル追加・構造�
 | N20 | file | `DEV_LOG.md` | 開発履歴（追記専用） |
 | N21 | file | `scripts/{validate-nodes,extract-pdca,generate-moc}.{sh,ps1}` | エラーノード用スクリプト（検証・コミットからの抽出・MOC 生成） |
 | N22 | skill（リポジトリ外） | `~/.agents/skills/yomiyasu/` | AI が書いた日本語の推敲スキル（nanaism/yomiyasu v2.1.3）。`npx skills add --global` で導入し、`~/.claude/skills/yomiyasu` からジャンクションでつなぐ。このリポジトリでは同期しない |
+| N23 | skill（リポジトリ外） | `~/.agents/skills/humanizer-jp/` | AI らしい型を広く探して直すスキル（tqkqt0/humanizer-jp）。2026-12-13 に Mac に導入。`yomiyasu` の前に使う |
+| N24 | skill（リポジトリ外） | `~/.agents/skills/natural-japanese/` | 書く前に読む人・目的・一番伝えたいことを決めるスキル（coji/natural-japanese）。2026-12-13 に Mac に導入 |
+| N25 | skill（リポジトリ外） | `~/.agents/skills/high-quality-slides/` | スライドの骨組みを先に作るスキル（andyqiu847-ai/high-quality-slides）。2026-12-13 に Mac に導入 |
+| N26 | skill（リポジトリ外・個人用） | `~/.claude/skills/tsuchiya-pdca/` | N22〜N25 を「書く前に固める → 作る → 確認する → 直しを残す」の順に使うスキル。個人の記録が入るので、このリポジトリでは同期しない（Mac だけにある） |
 
 ---
 
@@ -55,6 +59,9 @@ AIへの指示: 新しいセッション開始時・ファイル追加・構造�
 | N13 | N22 | 制御 | relationships.md の「日本語推敲クラスター」が copywriting → yomiyasu を定義 |
 | N11 | N22 | 索引 | skills-moc.md の「日本語の推敲」節が yomiyasu を索引化 |
 | N2 | N22 | 参照 | CLAUDE.md の「日本語の文章の推敲ルール」が、日本語の文章を書くときに yomiyasu を使わせる |
+| N26 | N22〜N25 | 制御 | tsuchiya-pdca が、4つのスキルを使う順番と、食い違う所の扱いを持つ |
+| N13 | N23〜N26 | 制御 | relationships.md の「日本語推敲クラスター」が、tsuchiya-pdca → 4つのスキル、humanizer-jp → yomiyasu を定義 |
+| N11 | N23〜N26 | 索引 | skills-moc.md の「日本語の推敲」節が索引化 |
 
 ---
 
@@ -96,6 +103,9 @@ AIへの指示: 新しいセッション開始時・ファイル追加・構造�
   - `nanaism/yomiyasu` v2.1.3 を `npx skills` で導入（N22）。補完グラフに「日本語推敲クラスター」を追加
   - スキル本体はリポジトリ外（`~/.agents/skills/`）なので、Mac では同じコマンドで別に入れる
   - CLAUDE.md に「日本語の文章の推敲ルール」を追加（README の 1 行。リポジトリ版と `~/.claude/CLAUDE.md` の両方）
+- **日本語のスキル3つの導入と、個人用のスキル tsuchiya-pdca**（2026-12-13）
+  - Mac に humanizer-jp・natural-japanese・high-quality-slides を `npx skills` で導入（N23〜N25）。Mac の yomiyasu は 3.5.1
+  - 4つのスキルを順番に使う個人用のスキル tsuchiya-pdca を作った（N26。リポジトリ外）。補完グラフと索引に追記
 
 ---
 

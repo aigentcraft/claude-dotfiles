@@ -63,11 +63,6 @@
 ### 完了済み
 - （完了したタスク）
 
-- Mac に yomiyasu を導入（2026-12-13）
-  - ユーザーの依頼（「yomiyasuも一緒に入れて」）で `npx skills add nanaism/yomiyasu --skill yomiyasu --global --yes` を実行した（実体は `~/.agents/skills/yomiyasu/`、`~/.claude/skills/yomiyasu` はリンク）。入った版は 3.5.1 で、Windows の記録（2.1.3）と違う
-  - インストーラーが Snyk の「CRITICAL」を表示した。理由は、返答に書く欄を限る指示（E004）と、事実の確かめで git の出力を読む手順（W011）。スクリプト5本に通信の語は無く、起動するのは同梱の lint と diff だけで、`settings.json` は書きかえられていないことを確かめた
-  - yomiyasu は作業フォルダの外のファイルを読まない（標準入力で渡す）。検査の記録は作業フォルダの `.yomiyasu/` に残る
-
 ### 未解決・次のタスク
 - （未解決の問題や次にやるべきこと）
 
@@ -218,6 +213,17 @@
 - 研修資料の「学ぶこと」と「例題」を分けるルールを追加（2026-11-17）
   - ユーザーの依頼（「表面的かつ本質でない業務中の悩みまで捉えた表現・内容になっていないものが散見される。これを最初から防ぐためにはどう言った指示が必要か」→「入れて」）で、持ち帰る使い方を先に1文で書く・3つの層と置く場所・置きかえテスト・背景なしの読み手で確かめる、の節を追加
 
+- Mac に yomiyasu を導入（2026-12-13）
+  - ユーザーの依頼（「yomiyasuも一緒に入れて」）で `npx skills add nanaism/yomiyasu --skill yomiyasu --global --yes` を実行した（実体は `~/.agents/skills/yomiyasu/`、`~/.claude/skills/yomiyasu` はリンク）。入った版は 3.5.1 で、Windows の記録（2.1.3）と違う
+  - インストーラーが Snyk の「CRITICAL」を表示した。理由は、返答に書く欄を限る指示（E004）と、事実の確かめで git の出力を読む手順（W011）。スクリプト5本に通信の語は無く、起動するのは同梱の lint と diff だけで、`settings.json` は書きかえられていないことを確かめた
+  - yomiyasu は作業フォルダの外のファイルを読まない（標準入力で渡す）。検査の記録は作業フォルダの `.yomiyasu/` に残る
+
+- Mac に humanizer-jp・natural-japanese・high-quality-slides を導入し、個人用のスキル tsuchiya-pdca を作った（2026-12-13）
+  - ユーザーの依頼で、3つを `npx skills add` で導入した（実体は `~/.agents/skills/`、`~/.claude/skills/` からはリンク）。入れる前に中身を読み、外に情報を送る所が無いことを確認した。ライセンスはどれも MIT。natural-japanese のプログラムの検査は `uv` が要るので動かしていない
+  - 校正のスキルは同時に読まず、順番に使う：書く前に natural-japanese と high-quality-slides、書いたあとに humanizer-jp、最後に yomiyasu。同じ所を見て直す向きが逆になる型は yomiyasu に従う
+  - tsuchiya-pdca（`~/.claude/skills/tsuchiya-pdca/`）は、この順番と、ユーザーの過去の指摘から作った決まりを持つ。中に個人の記録が入るので、このリポジトリ（公開）には入れない
+  - `relationships.md` の「日本語推敲クラスター」、`skills-moc.md` の「日本語の推敲」、`GRAPH_RAG.md` の N23〜N26 に追記した。この節の yomiyasu の記録は、ひな形の中に誤って入っていたので、ここへ移した
+
 ### 未解決・次のタスク
 - **P1: GraphRAG の自動生成化** — GRAPH_RAG.md / skills-moc.md / skills-graph/relationships.md を自動生成するスクリプトがない（純粋なドキュメント状態で既に陳腐化）
 - **P2: クラスター孤立ノードの解消** — 5件（25%）のノードがどのクラスターにも属していない（2026-10-17〜 エラーナレッジノード停止中のため保留）
@@ -227,6 +233,8 @@
 - Mac 側の確認: `~/.claude/CLAUDE.md` がリポジトリの `CLAUDE.md` へのリンクか（実ファイルならエラーナレッジノード停止の修正を同じように入れる）。Antigravity を使うなら `~/.gemini/antigravity/ANTIGRAVITY.md` のエラーノード義務も止める
 - Windows の `~/.claude/CLAUDE.md` がリポジトリの `CLAUDE.md` とハードリンクでなくなっている（DEV_LOG ルール約 46 行分ずれている）。どちらかに揃えてリンクし直す
 - Windows の yomiyasu（2.1.3）を、Mac と同じ版（3.5.1）に上げるかを決める
+- Windows にも humanizer-jp・natural-japanese・high-quality-slides を入れるか、tsuchiya-pdca を2台で使う置き場をどうするかを決める（個人の記録が入るので、このリポジトリには置けない）
+- natural-japanese のプログラムの検査を動かすために `uv` を入れるかを決める
 
 ### 環境情報
 - 特に必要な環境変数なし（フックは CLAUDE_CODE_REMOTE / CLAUDE_PROJECT_DIR を自動参照）

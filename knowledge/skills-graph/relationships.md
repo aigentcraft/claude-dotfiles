@@ -75,11 +75,18 @@ relationships:
 
 ### 日本語推敲クラスター
 
-> `yomiyasu` は名前を出して頼まれたときに使う設計（SKILL.md の description）。ほかの日本語校正スキルと同時に読むと指示が食い違うことがある（README）ため、補完先に校正系のスキルは置かない。
+> `yomiyasu` は名前を出して頼まれたときに使う設計（SKILL.md の description）。ほかの日本語校正スキルと同時に読むと指示が食い違うことがある（README）。
+>
+> 2026-12-13 から、校正のスキルは同時に読まず、順番に使う：書く前に `natural-japanese`（スライドや資料は `high-quality-slides` も）、書いたあとに `humanizer-jp`、最後に `yomiyasu`。同じ所を見て直す向きが逆になる型（慎重な言い方を言い切りにするか、結論に体験を足すか、など）は `yomiyasu` に従う。順番と食い違いの扱いは `tsuchiya-pdca` が持つ。
 
 | プライマリスキル | 補完スキル | 理由 |
 |---|---|---|
 | `copywriting` | `yomiyasu` | 日本語のコピーを書いたときだけ。AI 特有の比喩・装飾・主述のあいまいさを直して仕上げる（yomiyasu には宣伝文の種類 promo がある） |
+| `tsuchiya-pdca` | `natural-japanese` | 書く前に、読む人・目的・一番伝えたいこと・見出しの並びを固める。プログラムの検査は `uv` が要るので動かしていない |
+| `tsuchiya-pdca` | `high-quality-slides` | スライドや資料の骨組みを作る手順を借りる。既定の字体と色は使わない |
+| `tsuchiya-pdca` | `humanizer-jp` | 書いたあとに、AI らしい型を広く探す。直すときに元にない数字や体験を足すことがあるので、必ずあとで `yomiyasu` にかける |
+| `tsuchiya-pdca` | `yomiyasu` | 最後に、直す前の文と比べて、意味が変わった恐れのある所を確認する |
+| `humanizer-jp` | `yomiyasu` | `humanizer-jp` で直した文は、`yomiyasu` の比較の検査で、足した所と消した所を確認する |
 
 ---
 
