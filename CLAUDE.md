@@ -63,6 +63,11 @@
 ### 完了済み
 - （完了したタスク）
 
+- Mac に yomiyasu を導入（2026-12-13）
+  - ユーザーの依頼（「yomiyasuも一緒に入れて」）で `npx skills add nanaism/yomiyasu --skill yomiyasu --global --yes` を実行した（実体は `~/.agents/skills/yomiyasu/`、`~/.claude/skills/yomiyasu` はリンク）。入った版は 3.5.1 で、Windows の記録（2.1.3）と違う
+  - インストーラーが Snyk の「CRITICAL」を表示した。理由は、返答に書く欄を限る指示（E004）と、事実の確かめで git の出力を読む手順（W011）。スクリプト5本に通信の語は無く、起動するのは同梱の lint と diff だけで、`settings.json` は書きかえられていないことを確かめた
+  - yomiyasu は作業フォルダの外のファイルを読まない（標準入力で渡す）。検査の記録は作業フォルダの `.yomiyasu/` に残る
+
 ### 未解決・次のタスク
 - （未解決の問題や次にやるべきこと）
 
@@ -221,7 +226,7 @@
 - me.md の Conversation Log を会話ごとに積み上げていく（継続中）
 - Mac 側の確認: `~/.claude/CLAUDE.md` がリポジトリの `CLAUDE.md` へのリンクか（実ファイルならエラーナレッジノード停止の修正を同じように入れる）。Antigravity を使うなら `~/.gemini/antigravity/ANTIGRAVITY.md` のエラーノード義務も止める
 - Windows の `~/.claude/CLAUDE.md` がリポジトリの `CLAUDE.md` とハードリンクでなくなっている（DEV_LOG ルール約 46 行分ずれている）。どちらかに揃えてリンクし直す
-- Mac にも yomiyasu を入れる: `npx skills add nanaism/yomiyasu --skill yomiyasu --global --yes`（スキル本体は `~/.agents/skills/` にあり、このリポジトリでは同期されない。「日本語の文章の推敲ルール」が yomiyasu を使うので、入れるまで Mac ではスキルが見つからない）
+- Windows の yomiyasu（2.1.3）を、Mac と同じ版（3.5.1）に上げるかを決める
 
 ### 環境情報
 - 特に必要な環境変数なし（フックは CLAUDE_CODE_REMOTE / CLAUDE_PROJECT_DIR を自動参照）
