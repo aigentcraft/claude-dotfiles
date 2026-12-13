@@ -82,7 +82,7 @@ relationships:
 | プライマリスキル | 補完スキル | 理由 |
 |---|---|---|
 | `copywriting` | `yomiyasu` | 日本語のコピーを書いたときだけ。AI 特有の比喩・装飾・主述のあいまいさを直して仕上げる（yomiyasu には宣伝文の種類 promo がある） |
-| `tsuchiya-pdca` | `natural-japanese` | 書く前に、読む人・目的・一番伝えたいこと・見出しの並びを固める。プログラムの検査は `uv` が要るので動かしていない |
+| `tsuchiya-pdca` | `natural-japanese` | 書く前に、読む人・目的・一番伝えたいこと・見出しの並びを固める。プログラムの検査は `uv` で動かす（Mac には 2026-12-14 に入れた） |
 | `tsuchiya-pdca` | `high-quality-slides` | スライドや資料の骨組みを作る手順を借りる。既定の字体と色は使わない |
 | `tsuchiya-pdca` | `humanizer-jp` | 書いたあとに、AI らしい型を広く探す。直すときに元にない数字や体験を足すことがあるので、必ずあとで `yomiyasu` にかける |
 | `tsuchiya-pdca` | `yomiyasu` | 最後に、直す前の文と比べて、意味が変わった恐れのある所を確認する |

@@ -23,6 +23,14 @@
 - **見せるときは mp4 だけでなく Studio も開いて渡す**：`npx hyperframes lint` を通す → `npx hyperframes preview --background` → アプリ内ブラウザで `http://localhost:<port>/#project/<フォルダ名>` を開き、その URL も伝える。書き出しは `npx hyperframes render`
 - 経緯: 2026-10-18「HyperFrames を使ってくれていると思っていたが、タイムライン編集の UI を一度も見たことがない」と指摘。調べると、スキルは読んでいたが実際は自作の HTML と撮影スクリプトで作っていて、Studio で開ける形になっていなかった
 
+## 資料・文書・文案を作るときのスキル（全プロジェクト共通・必須）
+- 資料（スライド・ホワイトボード・図を含む）・文書・Slack やメールの文案を作るときと直すときは、最初に tsuchiya-pdca スキルを使う。スキルの説明の文に当たるかどうかを考える前に、作業の最初に呼ぶ
+- コードだけの作業と、1〜2行で済む返事には使わない
+- tsuchiya-pdca は手順の最後に yomiyasu を使う。下の「日本語の文章の推敲ルール」はその手順の中で守る
+- tsuchiya-pdca が入っていない機械では、下の「日本語の文章の推敲ルール」に従う
+- tsuchiya-pdca の中身は個人の記録なので、このリポジトリに置かない
+- 経緯: 2026-12-14、ユーザーの OK を得て追加した。それまでは、スキルの説明の文に当たったときに呼ばれるのを待つ形で、資料や文書を作るたびに必ず使う形になっていなかった
+
 ## 日本語の文章の推敲ルール（全プロジェクト共通・必須）
 - 記事、ドキュメント、PR の説明文、コミットメッセージなどの日本語の文章を書いたり直したりするときは、常に yomiyasu スキルで推敲してください。コードを直したあとの作業の報告には使わなくてかまいません。
 - 経緯: 2026-10-23 に yomiyasu（nanaism/yomiyasu）を導入し、ユーザーの指示で README が勧めるこの 1 行を追加した
@@ -224,6 +232,12 @@
   - tsuchiya-pdca（`~/.claude/skills/tsuchiya-pdca/`）は、この順番と、ユーザーの過去の指摘から作った決まりを持つ。中に個人の記録が入るので、このリポジトリ（公開）には入れない
   - `relationships.md` の「日本語推敲クラスター」、`skills-moc.md` の「日本語の推敲」、`GRAPH_RAG.md` の N23〜N26 に追記した。この節の yomiyasu の記録は、ひな形の中に誤って入っていたので、ここへ移した
 
+- tsuchiya-pdca を最初に使う決まりを追加し、Mac に uv を入れ、スキルの置き場を Google ドライブに移した（2026-12-14）
+  - ユーザーの OK を得て、「資料・文書・文案を作るときのスキル」の節を追加した
+  - Mac に `uv` 0.13.15 を Homebrew で入れ、natural-japanese のプログラムの検査（`scripts/lint.py`）を動かした。初めて動かすときに、日本語を単語に分ける辞書（約75MB）を PyPI から取る。tsuchiya-pdca の確認の段の2番目に、この検査を足した
+  - tsuchiya-pdca のフォルダを、Google ドライブの中の、ほかの人と共有していないフォルダに移した。`~/.claude/skills/tsuchiya-pdca` は、そこへのリンク。会話の記録から集めた発言は同期せず、機械ごとに `~/.claude/tsuchiya-pdca-local/` に置く
+  - `relationships.md`・`skills-moc.md`・`GRAPH_RAG.md` の tsuchiya-pdca と natural-japanese の行を、上の内容に合わせて直した
+
 ### 未解決・次のタスク
 - **P1: GraphRAG の自動生成化** — GRAPH_RAG.md / skills-moc.md / skills-graph/relationships.md を自動生成するスクリプトがない（純粋なドキュメント状態で既に陳腐化）
 - **P2: クラスター孤立ノードの解消** — 5件（25%）のノードがどのクラスターにも属していない（2026-10-17〜 エラーナレッジノード停止中のため保留）
@@ -233,8 +247,7 @@
 - Mac 側の確認: `~/.claude/CLAUDE.md` がリポジトリの `CLAUDE.md` へのリンクか（実ファイルならエラーナレッジノード停止の修正を同じように入れる）。Antigravity を使うなら `~/.gemini/antigravity/ANTIGRAVITY.md` のエラーノード義務も止める
 - Windows の `~/.claude/CLAUDE.md` がリポジトリの `CLAUDE.md` とハードリンクでなくなっている（DEV_LOG ルール約 46 行分ずれている）。どちらかに揃えてリンクし直す
 - Windows の yomiyasu（2.1.3）を、Mac と同じ版（3.5.1）に上げるかを決める
-- Windows にも humanizer-jp・natural-japanese・high-quality-slides を入れるか、tsuchiya-pdca を2台で使う置き場をどうするかを決める（個人の記録が入るので、このリポジトリには置けない）
-- natural-japanese のプログラムの検査を動かすために `uv` を入れるかを決める
+- Windows で tsuchiya-pdca を使うには、humanizer-jp・natural-japanese・high-quality-slides と `uv` を入れ、Google ドライブにある tsuchiya-pdca のフォルダへのリンクを作る（手順は、スキルの `references/learn.md` の「2台で使うとき」。Windows での動きは、まだ確認していない）
 
 ### 環境情報
 - 特に必要な環境変数なし（フックは CLAUDE_CODE_REMOTE / CLAUDE_PROJECT_DIR を自動参照）

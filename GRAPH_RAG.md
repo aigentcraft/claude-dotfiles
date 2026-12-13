@@ -33,7 +33,7 @@ AIへの指示: 新しいセッション開始時・ファイル追加・構造�
 | N23 | skill（リポジトリ外） | `~/.agents/skills/humanizer-jp/` | AI らしい型を広く探して直すスキル（tqkqt0/humanizer-jp）。2026-12-13 に Mac に導入。`yomiyasu` の前に使う |
 | N24 | skill（リポジトリ外） | `~/.agents/skills/natural-japanese/` | 書く前に読む人・目的・一番伝えたいことを決めるスキル（coji/natural-japanese）。2026-12-13 に Mac に導入 |
 | N25 | skill（リポジトリ外） | `~/.agents/skills/high-quality-slides/` | スライドの骨組みを先に作るスキル（andyqiu847-ai/high-quality-slides）。2026-12-13 に Mac に導入 |
-| N26 | skill（リポジトリ外・個人用） | `~/.claude/skills/tsuchiya-pdca/` | N22〜N25 を「書く前に固める → 作る → 確認する → 直しを残す」の順に使うスキル。個人の記録が入るので、このリポジトリでは同期しない（Mac だけにある） |
+| N26 | skill（リポジトリ外・個人用） | `~/.claude/skills/tsuchiya-pdca/` | N22〜N25 を「書く前に固める → 作る → 確認する → 直しを残す」の順に使うスキル。個人の記録が入るので、このリポジトリでは同期しない（2026-12-14 から、実体は Google ドライブの中の、ほかの人と共有していないフォルダ。`~/.claude/skills/tsuchiya-pdca` はそこへのリンク） |
 
 ---
 
@@ -106,6 +106,9 @@ AIへの指示: 新しいセッション開始時・ファイル追加・構造�
 - **日本語のスキル3つの導入と、個人用のスキル tsuchiya-pdca**（2026-12-13）
   - Mac に humanizer-jp・natural-japanese・high-quality-slides を `npx skills` で導入（N23〜N25）。Mac の yomiyasu は 3.5.1
   - 4つのスキルを順番に使う個人用のスキル tsuchiya-pdca を作った（N26。リポジトリ外）。補完グラフと索引に追記
+- **tsuchiya-pdca を最初に使う決まりと、置き場の変更**（2026-12-14）
+  - CLAUDE.md に「資料・文書・文案を作るときのスキル」の節を追加した
+  - N26 の実体を Google ドライブに移した（Mac ではリンク）。Mac に `uv` を入れ、N24 のプログラムの検査を動かせるようにした
 
 ---
 
