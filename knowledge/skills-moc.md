@@ -63,7 +63,7 @@ relationships:
   - 補完: `yomiyasu`（直したあとの確認）
 - natural-japanese（実体は `~/.agents/skills/natural-japanese/`。coji/natural-japanese、MIT。`npx skills` で導入）: 書く前に読む人・目的・一番伝えたいことを決める手順と、文書の種類ごとの手引き。プログラムの検査は `uv` で動かす（Mac には 2026-12-14 に入れた）
 - high-quality-slides（実体は `~/.agents/skills/high-quality-slides/`。andyqiu847-ai/high-quality-slides、MIT。`npx skills` で導入）: スライドの骨組みを先に作る手順。既定の字体と色は使わない
-- tsuchiya-pdca（個人用のスキル。2026-12-14 から、実体は Google ドライブの中の、ほかの人と共有していないフォルダにあり、`~/.claude/skills/tsuchiya-pdca` はそこへのリンク。中に個人の記録が入るので、このリポジトリには入れない）: 資料・スライド・文書・文案を作る・直すときに最初に使う。上の4つを「書く前に固める → 作る → 確認する → 直しを残す」の順に使う
+- akapen（赤ペン。2026-12-14 までの名前は tsuchiya-pdca。個人用のスキル。2026-12-14 から、実体は Google ドライブの中の、ほかの人と共有していないフォルダにあり、`~/.claude/skills/akapen` はそこへのリンク。中に個人の記録が入るので、このリポジトリには入れない）: 資料・スライド・文書・文案を作る・直すときに最初に使う。上の4つを「書く前に固める → 作る → 確認する → 直しを残す」の順に使う
   - 補完: `natural-japanese`, `high-quality-slides`, `humanizer-jp`, `yomiyasu`
 
 ---
